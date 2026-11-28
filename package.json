@@ -1,0 +1,39 @@
+{
+  "name": "flake-healer",
+  "version": "0.1.0",
+  "description": "Autonomous Flaky-Test & Root-Cause Healer",
+  "main": "dist/index.js",
+  "bin": {
+    "flake-healer": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "ci-cd",
+    "testing",
+    "flaky-tests",
+    "agentic-ai",
+    "root-cause-analysis",
+    "github-action",
+    "automation"
+  ],
+  "author": "FlakeHealer Contributors",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "picocolors": "^1.1.1",
+    "fast-xml-parser": "^4.5.0",
+    "diff": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/diff": "^6.0.0",
+    "typescript": "^5.7.2",
+    "tsx": "^4.19.2",
+    "vitest": "^2.1.8"
+  }
+}

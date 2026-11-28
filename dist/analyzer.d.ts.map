@@ -1,0 +1,1 @@
+{"version":3,"file":"analyzer.d.ts","sourceRoot":"","sources":["../src/analyzer.ts"],"names":[],"mappings":"AAEA,OAAO,EAAE,cAAc,EAAE,WAAW,EAAE,MAAM,YAAY,CAAC;AAEzD,qBAAa,aAAa;IACxB;;OAEG;WACW,cAAc,CAAC,OAAO,EAAE,WAAW,EAAE,OAAO,GAAE,MAAsB,GAAG,cAAc,GAAG,IAAI;IAsE1G,OAAO,CAAC,MAAM,CAAC,iBAAiB;CAkBjC"}

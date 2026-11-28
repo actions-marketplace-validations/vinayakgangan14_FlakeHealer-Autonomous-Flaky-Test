@@ -1,0 +1,54 @@
+name: 'FlakeHealer: Autonomous Flaky-Test & Root-Cause Healer'
+description: 'Detects flaky CI failures, reproduces them under stress, synthesizes deterministic patches, and opens verified PRs.'
+author: 'FlakeHealer'
+
+inputs:
+  test-command:
+    description: 'The test command to execute (e.g. npm test, npx vitest run, pytest)'
+    required: true
+  test-file:
+    description: 'Specific test file to target (optional)'
+    required: false
+  reproduce-runs:
+    description: 'Number of reproduction stress iterations'
+    required: false
+    default: '10'
+  verify-runs:
+    description: 'Number of post-patch verification stress iterations'
+    required: false
+    default: '30'
+  provider:
+    description: 'LLM Provider (gemini | openai | offline)'
+    required: false
+    default: 'gemini'
+  api-key:
+    description: 'API key for AI provider (e.g. GEMINI_API_KEY)'
+    required: false
+  github-token:
+    description: 'GitHub Token for submitting automated PRs'
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - name: Run FlakeHealer
+      shell: bash
+      run: |
+        npx flake-healer heal \
+          --cmd "${{ inputs.test-command }}" \
+          ${{ inputs.test-file && format('--test "{0}"', inputs.test-file) || '' }} \
+          --reproduce-runs ${{ inputs.reproduce-runs }} \
+          --verify-runs ${{ inputs.verify-runs }} \
+          --provider ${{ inputs.provider }} \
+          --api-key "${{ inputs.api-key }}" \
+          --git
+
+branding:
+  icon: 'zap'
+  color: 'purple'
