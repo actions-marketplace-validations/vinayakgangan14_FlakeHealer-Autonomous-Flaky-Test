@@ -6,6 +6,10 @@
 
 > Modern CI/CD pipelines fail constantly due to race conditions, timing windows, and environment drift. **FlakeHealer** automatically isolates non-deterministic test failures, reproduces them in an isolated stress harness, synthesizes deterministic patches with AI, and verifies them through a 100-run crucible before submitting a pull request.
 
+> 🏢 **Deploying FlakeHealer across a company team or private monorepo?**  
+> We provide dedicated enterprise pilots with self-hosted VPC execution, priority cloud stress-runners, and team-wide automation.  
+> [**👉 Request an Enterprise Pilot or Book a Demo**](https://github.com/vinayakgangan14/flake-healer/issues/new?title=%5BEnterprise+Pilot%5D+Company+Inquiry&body=Company+Name%3A%0D%0ATeam+Size%3A%0D%0ACurrent+CI+Stack+%28GitHub+Actions%2C+GitLab%2C+CircleCI%29%3A%0D%0AContact+Email%3A)
+
 ---
 
 ## ⚡ The Problem: The High Cost of Flaky Tests
@@ -84,6 +88,20 @@ Add FlakeHealer to your workflow in 3 lines:
 * ✅ **Playwright**
 * ✅ **Pytest**
 * ✅ **Custom Test Runners via JUnit XML / Exit Codes**
+
+---
+
+## 🏢 Plans & Commercial Tiers
+
+| Feature | Community (Open Source) | Team ($499 / mo) | Enterprise ($2,500 / mo) |
+| :--- | :--- | :--- | :--- |
+| **CLI & Local Stress Harness** | ✅ Free Forever | ✅ Included | ✅ Included |
+| **Verification Crucible** | Up to 25 runs | Up to 100 runs | Up to 500 parallel runs |
+| **Automated PR Bot** | Manual | Up to 5 Repos | Unlimited Repos & Monorepos |
+| **Execution Sandbox** | Local Runner | Hosted Cloud Runners | Self-Hosted VPC / On-Premise |
+| **Support & SLA** | Community Issues | Priority Email | Dedicated Slack Channel & Custom AST Rules |
+
+For commercial pilots and enterprise agreements: [Open an Enterprise Inquiry](https://github.com/vinayakgangan14/flake-healer/issues/new?title=%5BEnterprise+Inquiry%5D&body=Company+Name%3A%0D%0ATeam+Size%3A%0D%0AContact+Email%3A).
 
 ---
 
