@@ -40,7 +40,7 @@ runs:
     - name: Run FlakeHealer
       shell: bash
       run: |
-        npx flake-healer heal \
+        node ${{ github.action_path }}/dist/cli.js heal \
           --cmd "${{ inputs.test-command }}" \
           ${{ inputs.test-file && format('--test "{0}"', inputs.test-file) || '' }} \
           --reproduce-runs ${{ inputs.reproduce-runs }} \
