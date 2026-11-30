@@ -31,6 +31,38 @@ flowchart LR
     E --> F[Automated PR with Trace Evidence]
 ```
 
+### 🖥️ Live Terminal Execution
+
+```text
+$ npx github:vinayakgangan14/flake-healer heal --cmd "npm test" --reproduce-runs 10 --verify-runs 15
+
+🩺 FlakeHealer: Autonomous Flaky-Test & Root-Cause Healer
+=========================================================
+
+[1/4] Reproducing & Stress-Testing target command (10 iterations)...
+  Progress: [1/10] ✓   Progress: [2/10] ✓   Progress: [3/10] ✗   Progress: [4/10] ✗   Progress: [5/10] ✓ 
+  Progress: [6/10] ✓   Progress: [7/10] ✓   Progress: [8/10] ✓   Progress: [9/10] ✗   Progress: [10/10] ✗ 
+
+  Passed: 6/10 | Failed: 4/10
+  Flake Rate: 40.0% ❌ (Flake Confirmed)
+
+  Target Test: AsyncJobQueue > should complete background job asynchronously
+  Error: AssertionError: expected false to be true
+
+[2/4] Analyzing code context and isolating root-cause pattern...
+  File: tests/flaky-async.test.ts
+  Detected Category: TIMEOUT (Arbitrary sleep racing against async worker)
+
+[3/4] Synthesizing deterministic patch (Provider: gemini)...
+  Root Cause: Test relies on hardcoded timer/sleep which fails under variable CI CPU load.
+  Fix Applied: Injected deterministic polling helper (waitFor) and eliminated arbitrary timeouts.
+
+[4/4] Entering Verification Crucible (15 stress runs under chaos)...
+  Stress Verification: [1/15] ✓  [2/15] ✓  [3/15] ✓  ...  [15/15] ✓
+
+🎉 HEALING SUCCESSFUL! Passed 15/15 stress runs without a single flake (0.0% failure rate).
+```
+
 ### 1. Chaos & Stress Harness
 Flaky tests pass on local machines and only fail under CI thread contention. FlakeHealer executes tests across a randomized concurrency harness to systematically trigger and measure the failure probability (entropy).
 
